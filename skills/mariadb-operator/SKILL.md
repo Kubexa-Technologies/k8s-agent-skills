@@ -6,7 +6,7 @@ description: Create and manage MariaDB operator CRDs — 12 CRDs under k8s.maria
 # MariaDB Operator CRDs
 
 **Repository:** `github.com/mariadb-operator/mariadb-operator`  
-**Latest release:** v26.6.0 (Jun 5, 2026)  
+**Latest release:** v26.10.2 (Jun 5, 2026)  
 **API version:** `k8s.mariadb.com/v1alpha1`  
 **CRDs:** 12  
 **Kubernetes:** >=1.26  
