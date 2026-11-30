@@ -51,13 +51,13 @@
     "name": "Aidas",
     "url": "https://github.com/Aidas-dev"
   },
-  "homepage": "https://github.com/Aidas-dev/k8s-agent-skills",
+  "homepage": "https://github.com/Kubexa-Technologies/k8s-agent-skills",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Aidas-dev/k8s-agent-skills.git"
+    "url": "git+https://github.com/Kubexa-Technologies/k8s-agent-skills.git"
   },
   "bugs": {
-    "url": "https://github.com/Aidas-dev/k8s-agent-skills/issues"
+    "url": "https://github.com/Kubexa-Technologies/k8s-agent-skills/issues"
   },
   "publishConfig": {
     "access": "public",

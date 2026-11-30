@@ -40,31 +40,31 @@ This repo is published as `@aidas-dev/k8s-agent-skills` on npm. The `bin/skills-
 
 ## Release Process
 
-**Two paths — both end in the tag push, which is the ONLY thing that publishes.**
+**One path: tag on the source, and the tag push is the ONLY thing that publishes.**
 
-### Path A: GitHub UI (recommended, no local git)
-
-Go to Actions → "Publish to npm" → Run workflow → pick `patch`/`minor`/`major`.
-The workflow bumps the version, creates the `vX.Y.Z` tag, pushes both — the tag push then triggers publish + Release automatically.
-
-### Path B: local CLI
+`origin` is git.kubexa.tech/oss/k8s-agent-skills, the source. GitHub is its public
+mirror: `.tekton/k8s-agent-skills-mirror.yaml` copies `main` and every `v*` tag
+there, and the tag-triggered workflow on the GitHub side publishes to npm and
+creates the GitHub Release.
 
 ```bash
-# 1. Bump version and create v-prefixed tag (use npm version, NOT git tag directly)
+# 1. Bump version and create the v-prefixed commit + tag (use npm version, NOT git tag)
 npm version patch -m "chore: bump version to %s"
 #    ^ Creates commit + tag vX.Y.Z automatically
 #    ^ WARNING: Do NOT add [skip ci] — that suppresses the publish workflow
 
-# 2. Push to both remotes
+# 2. Push to the source only; the mirror carries both to GitHub
 git push origin main --tags
-git push github main --tags
-#    ^ GitHub Actions publishes to npm + creates Release automatically
 ```
+
+Do not push to the `github` remote directly. A commit that exists only on GitHub
+is a commit the source does not have, and the next mirror run cannot fast-forward
+over it.
 
 ### How the publish workflow protects you
 
 - **Tag/version mismatch guard** — if the tag says `v1.9.0` but package.json says `1.8.5`, the workflow fails with a clear error instead of publishing the wrong version.
-- **No double-publish** — dispatch runs only bump+tag; only the tag push event actually publishes.
+- **Tag-only trigger** — the publish job has no dispatch or bump path, so a release cannot start from the mirror.
 - **No `[skip ci]`** in `npm version` messages — the tag push must trigger the workflows.
 
 ### Pitfalls to avoid

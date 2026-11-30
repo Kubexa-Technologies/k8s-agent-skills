@@ -1,0 +1,115 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>home-ops/renovate-presets#11.0.0"],
+  "timezone": "Europe/Vilnius",
+  "gitAuthor": "Renovate Bot <renovate@kubexa.tech>",
+  "labels": ["renovate"],
+  "enabledManagers": ["npm", "github-actions", "custom.regex", "renovate-config"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Cilium's documented version. Both skills state the same release, so one dependency keeps them in step",
+      "managerFilePatterns": ["/^skills\\/cilium-network\\/SKILL\\.md$/", "/^skills\\/cilium-gateway\\/SKILL\\.md$/"],
+      "matchStrings": ["Cilium v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "cilium/cilium",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Harbor release named in the API skill",
+      "managerFilePatterns": ["/^skills\\/harbor-api\\/SKILL\\.md$/"],
+      "matchStrings": ["Harbor v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "goharbor/harbor",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Higress operator release; the repository is named on the line above it",
+      "managerFilePatterns": ["/^skills\\/higress-operator\\/SKILL\\.md$/"],
+      "matchStrings": ["\\*\\*Latest:\\*\\* v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "higress-group/higress",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "KServe release named in the Helm skill",
+      "managerFilePatterns": ["/^skills\\/kserve-helm\\/SKILL\\.md$/"],
+      "matchStrings": ["\\*\\*Latest:\\*\\* v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "kserve/kserve",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Kubeflow Trainer release",
+      "managerFilePatterns": ["/^skills\\/kubeflow-trainer\\/SKILL\\.md$/"],
+      "matchStrings": ["\\*\\*Latest release:\\*\\* v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "kubeflow/trainer",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "mariadb-operator release",
+      "managerFilePatterns": ["/^skills\\/mariadb-operator\\/SKILL\\.md$/"],
+      "matchStrings": ["\\*\\*Latest release:\\*\\* v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "mariadb-operator/mariadb-operator",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Talos Terraform provider stable release, not the alpha line below it",
+      "managerFilePatterns": ["/^skills\\/talos-terraform\\/SKILL\\.md$/"],
+      "matchStrings": ["\\*\\*Latest stable:\\*\\* v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "siderolabs/terraform-provider-talos",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "ZITADEL Terraform provider release",
+      "managerFilePatterns": ["/^skills\\/zitadel-terraform\\/SKILL\\.md$/"],
+      "matchStrings": ["\\*\\*Latest:\\*\\* v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "zitadel/terraform-provider-zitadel",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Vector operator release",
+      "managerFilePatterns": ["/^skills\\/vector-operator\\/SKILL\\.md$/"],
+      "matchStrings": ["\\*\\*Latest release:\\*\\* v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "kaasops/vector-operator",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "NetBird Terraform provider release. The registry source is netbirdio/netbird, but the provider's own releases live in netbirdio/terraform-provider-netbird",
+      "managerFilePatterns": ["/^skills\\/netbird-terraform\\/SKILL\\.md$/"],
+      "matchStrings": ["\\*\\*Latest:\\*\\* v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "netbirdio/terraform-provider-netbird",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "A documented version is prose, so a typo is the only build risk; still, let a release age before it rewrites docs, and keep majors for a person",
+      "matchDatasources": ["github-releases"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "automerge": true,
+      "automergeType": "pr",
+      "minimumReleaseAge": "3 days",
+      "addLabels": ["docs"]
+    },
+    {
+      "matchDatasources": ["github-releases"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["major", "docs"]
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "addLabels": ["ci"]
+    },
+    {
+      "matchManagers": ["npm"],
+      "addLabels": ["npm"]
+    }
+  ]
+}
