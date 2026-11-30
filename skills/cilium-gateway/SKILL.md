@@ -5,7 +5,7 @@ description: Use when creating Gateway API resources for ingress, configuring TL
 
 # Cilium Gateway
 
-Cilium v1.19.4 — Gateway API implementation for ingress traffic via per-node Envoy.
+Cilium v1.20.5 — Gateway API implementation for ingress traffic via per-node Envoy.
 
 ## Overview
 
