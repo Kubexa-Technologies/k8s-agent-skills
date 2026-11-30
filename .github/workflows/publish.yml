@@ -25,7 +25,7 @@ concurrency:
 # 1. Package must exist on npmjs.com first
 # 2. Configure at npmjs.com → package settings → Trusted Publisher:
 #    - Provider: GitHub Actions
-#    - Repo: Aidas-dev/k8s-agent-skills
+#    - Repo: Kubexa-Technologies/k8s-agent-skills
 #    - Workflow filename: publish.yml
 #    - Environment: (leave blank)
 #    - Allowed actions: npm publish
