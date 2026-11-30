@@ -6,7 +6,7 @@ description: Kubeflow Trainer v2.2 — TrainJob, TrainingRuntime, ClusterTrainin
 # Kubeflow Trainer v2.2
 
 **Repository:** `github.com/kubeflow/trainer`  
-**Latest release:** v2.2.0 (March 20, 2026)  
+**Latest release:** v2.4.0 (March 20, 2026)  
 **API version:** `trainer.kubeflow.org/v1alpha1`  
 **Kubernetes:** v1.36  
 **Underlying orchestration:** JobSet v0.10.1
