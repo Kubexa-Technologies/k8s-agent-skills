@@ -8,7 +8,7 @@ description: Talos Linux Terraform provider (siderolabs/talos) — machine secre
 For CLI operations see `talosctl`. For machine config YAML see `talosconfig`.
 
 **Provider:** `siderolabs/talos`
-**Latest stable:** v0.11.0 (2026-04-27) — SDK targets Talos v1.13 config line
+**Latest stable:** v0.12.0 (2026-04-27) — SDK targets Talos v1.13 config line
 **Next (alpha):** v0.12.0-alpha.x (2026-06-25) — adds `talos_machine`/`talos_cluster`, based on Talos v1.14. NOT stable.
 
 ## Provider Setup
