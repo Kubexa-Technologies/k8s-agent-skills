@@ -6,7 +6,7 @@ description: Create and manage Vector operator CRDs (kaasops) — Vector, Vector
 # Vector Operator (kaasops)
 
 **Repository:** `github.com/kaasops/vector-operator`  
-**Latest release:** v0.4.1 (Jan 12, 2026)  
+**Latest release:** v0.6.0 (Jan 12, 2026)  
 **API version:** `observability.kaasops.io/v1alpha1`  
 **Stars:** 174 | **License:** Apache-2.0
 
