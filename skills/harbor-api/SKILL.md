@@ -5,7 +5,7 @@ description: Use when working with the Harbor REST API v2 — project management
 
 # Harbor REST API v2
 
-Base: `/api/v2.0`. Latest stable: **Harbor v2.15.1** (May 2026). API spec: Swagger 2.0 at `api/v2.0/swagger.yaml`. Built-in Swagger UI: `https://<harbor>/devcenter-api-2.0`.
+Base: `/api/v2.0`. Latest stable: **Harbor v2.16.0** (May 2026). API spec: Swagger 2.0 at `api/v2.0/swagger.yaml`. Built-in Swagger UI: `https://<harbor>/devcenter-api-2.0`.
 
 ## Authentication
 
