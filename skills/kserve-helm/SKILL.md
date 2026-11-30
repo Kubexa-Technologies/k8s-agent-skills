@@ -7,7 +7,7 @@ description: Deploy KServe on Kubernetes via Helm — 10 charts, Serverless/RawD
 
 **Repo:** `https://kserve.github.io/helm-charts`  
 **Charts:** 10 (see table below)  
-**Latest:** v0.18.0  
+**Latest:** v0.21.0  
 
 ## Charts (10)
 
