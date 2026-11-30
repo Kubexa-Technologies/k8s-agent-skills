@@ -1,9 +1,9 @@
 # k8s-agent-skills
 
 [![npm version](https://img.shields.io/npm/v/k8s-agent-skills?logo=npm)](https://www.npmjs.com/package/k8s-agent-skills)
-[![license](https://img.shields.io/github/license/Aidas-dev/k8s-agent-skills)](LICENSE)
-[![Publish](https://github.com/Aidas-dev/k8s-agent-skills/actions/workflows/publish.yml/badge.svg)](https://github.com/Aidas-dev/k8s-agent-skills/actions/workflows/publish.yml)
-[![GitHub stars](https://img.shields.io/github/stars/Aidas-dev/k8s-agent-skills?style=flat)](https://github.com/Aidas-dev/k8s-agent-skills)
+[![license](https://img.shields.io/github/license/Kubexa-Technologies/k8s-agent-skills)](LICENSE)
+[![Publish](https://github.com/Kubexa-Technologies/k8s-agent-skills/actions/workflows/publish.yml/badge.svg)](https://github.com/Kubexa-Technologies/k8s-agent-skills/actions/workflows/publish.yml)
+[![GitHub stars](https://img.shields.io/github/stars/Kubexa-Technologies/k8s-agent-skills?style=flat)](https://github.com/Kubexa-Technologies/k8s-agent-skills)
 
 Agent skills for Kubernetes cluster operations tooling. Each skill is a self-contained `SKILL.md` designed for agentic AI tools (OpenCode, Claude Code, Codex, Cursor) that load skills for task-specific expertise.
 
@@ -29,7 +29,7 @@ npx skills-link --global --check
 ### From a git clone
 
 ```bash
-git clone https://github.com/Aidas-dev/k8s-agent-skills.git
+git clone https://github.com/Kubexa-Technologies/k8s-agent-skills.git
 cd k8s-agent-skills
 ./bin/skills-link --global
 
@@ -154,7 +154,7 @@ This means:
 ## Manual Installation
 
 ```bash
-git clone https://github.com/Aidas-dev/k8s-agent-skills.git
+git clone https://github.com/Kubexa-Technologies/k8s-agent-skills.git
 cd k8s-agent-skills
 ./bin/skills-link --global
 ```
@@ -163,16 +163,11 @@ cd k8s-agent-skills
 
 ## npm Publishing
 
-Auto-publishes on `v*` tag push via GitHub Actions with OIDC Trusted Publisher — no tokens needed.
-
-**Easiest: GitHub UI** — Actions → "Publish to npm" → Run workflow → pick `patch`/`minor`/`major`. The workflow bumps the version, creates the tag, and the tag push publishes + creates the GitHub Release.
-
-Or locally:
+Releases are cut on the Gitea source (`git.kubexa.tech/oss/k8s-agent-skills`). A `v*` tag pushed there is copied to GitHub by `.tekton/k8s-agent-skills-mirror.yaml`, and the GitHub copy publishes to npm with OIDC Trusted Publishing and creates the GitHub Release — no tokens needed. The publish workflow never bumps or tags anything itself: a commit made only on GitHub would be overwritten by the next mirror push.
 
 ```bash
-npm version patch  # or minor / major — creates v-prefixed tag automatically
+npm version patch  # or minor / major — creates the v-prefixed commit and tag
 git push origin main --tags
-git push github main --tags
 ```
 
 **Always use `npm version`**, never `git tag` directly. It ensures the tag points to the right commit and uses the `v` prefix. Don't add `[skip ci]` in the version message — it suppresses the publish workflow. The workflow also fails fast if the tag and package.json versions disagree. See [CONTRIBUTING.md](CONTRIBUTING.md#release-process) for details.

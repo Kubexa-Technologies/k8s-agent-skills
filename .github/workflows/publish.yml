@@ -1,22 +1,21 @@
 name: Publish to npm
 
+# This runs on the public mirror, and only there: npm Trusted Publishing is an
+# OIDC grant from npmjs.com to this repository and this workflow file, and no
+# other forge can present it. The tag itself is created on the source repository
+# (git.kubexa.tech/oss/k8s-agent-skills) and arrives here through
+# .tekton/k8s-agent-skills-mirror.yaml, which pushes main and every v* tag.
+#
+# Nothing is bumped or tagged in this workflow. A commit made on the GitHub side
+# is a commit the source does not have, so the next mirror push would have to
+# force over it; releases are cut on the source instead.
+
 on:
   push:
     tags:
       - 'v*'
-  workflow_dispatch:
-    inputs:
-      bump:
-        description: 'Version bump type (patch/minor/major)'
-        required: true
-        default: 'patch'
-        type: choice
-        options:
-          - patch
-          - minor
-          - major
 
-# Serialize publishes — prevents a tag push and workflow_dispatch racing.
+# Serialize publishes: overlapping tag pushes must not race for the same version.
 concurrency:
   group: npm-publish
   cancel-in-progress: false
@@ -25,7 +24,7 @@ concurrency:
 # 1. Package must exist on npmjs.com first
 # 2. Configure at npmjs.com → package settings → Trusted Publisher:
 #    - Provider: GitHub Actions
-#    - Repo: Aidas-dev/k8s-agent-skills
+#    - Repo: Kubexa-Technologies/k8s-agent-skills
 #    - Workflow filename: publish.yml
 #    - Environment: (leave blank)
 #    - Allowed actions: npm publish
@@ -36,47 +35,8 @@ permissions:
   id-token: write          # Required for OIDC trusted publishing + provenance
 
 jobs:
-  # Dispatch path: bump the version, create the v-prefixed tag, push both.
-  # The tag push then triggers THIS workflow (tag path) + the Release workflow.
-  # Dispatch does NOT publish — avoids double-publish and keeps one flow.
-  bump-and-tag:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-
-      - name: Bump version and create tag
-        run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          # npm version creates the commit AND the vX.Y.Z tag in one step.
-          # NO [skip ci] — the tag push must trigger the publish workflow.
-          npm version ${{ inputs.bump }} -m "chore: bump version to %s"
-          # Verify the tag actually has the v prefix the workflows filter on.
-          TAG=$(git tag --points-at HEAD)
-          echo "created tag: $TAG"
-          case "$TAG" in
-            v*) ;;
-            *) echo "::error::npm version created tag '$TAG' without v prefix — workflow filter 'v*' won't trigger"; exit 1 ;;
-          esac
-
-      - name: Push commit + tag
-        run: |
-          git push origin main
-          git push origin --tags
-
-  # Tag path: validate package.json matches the tag, then publish.
-  # ONLY the tag push publishes — the dispatch run bumps+tags and ends there,
-  # so its own push of the v* tag (separate run, event=push) does the publish.
-  # This prevents the dispatch run and the tag-triggered run from double-publishing.
+  # The tag is the whole trigger: validate package.json matches it, then publish.
   publish:
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
