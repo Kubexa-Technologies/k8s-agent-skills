@@ -8,7 +8,7 @@ description: NetBird Terraform provider (netbirdio/netbird) — groups, peers, r
 For client CLI see `netbird-cli`. For K8s operator see `netbird-operator`.
 
 **Provider:** `netbirdio/netbird` (registry.terraform.io)  
-**Latest:** v0.0.9  
+**Latest:** v0.0.11  
 **API:** NetBird Management public API (PAT-based)
 
 ## Provider Setup
