@@ -6,7 +6,7 @@ description: Create and manage Higress CRDs — WasmPlugin, Http2Rpc, McpBridge,
 # Higress — Operator CRDs & Configuration
 
 **Repository:** `github.com/alibaba/higress`  
-**Latest:** v2.2.6 (May 21, 2026)  
+**Latest:** v2.2.8 (May 21, 2026)  
 **CNCF:** Sandbox (March 2026)  
 **License:** Apache 2.0  
 **Stars:** 8.5k
