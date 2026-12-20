@@ -5,7 +5,7 @@ description: Use when configuring Cilium CNI networking, writing network policie
 
 # Cilium Network
 
-Cilium v1.20.5 — eBPF-based CNI, networking, and security for Kubernetes.
+Cilium v1.20.6 — eBPF-based CNI, networking, and security for Kubernetes.
 
 ## Overview
 
